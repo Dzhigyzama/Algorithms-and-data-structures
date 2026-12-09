@@ -1,10 +1,257 @@
-﻿namespace Algorithms_and_data_structures
+﻿using System.Collections;
+
+namespace Algorithms_and_data_structures
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            
+            //0.1. Используя массив, реализовать стек, т.е. разработать функции pop(), push(), peek().  
+            #region Стек
+            int[] stack = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            int intInput = Convert.ToInt32(Console.ReadLine());
+            stack = Push(stack, intInput);
+
+            int peek = Peek(stack);
+
+            int[,] arrayOfPopData = Pop(stack);
+            stack = new int[arrayOfPopData.GetLength(1)];
+            for (int i = 0; i < arrayOfPopData.GetLength(1); i++)
+            {
+                stack[i] = arrayOfPopData[0, i];
+            }
+            int top = arrayOfPopData[1, 0];
+            #endregion
+
+            //0.2. Используя массив, реализовать очередь, т.е. разработать функции pop(), push(), peek().
+            #region Очередь
+            int[] queue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            int intInput1 = Convert.ToInt32(Console.ReadLine());
+            queue = Enqueue(queue, intInput1);
+
+            int head = Peek1(queue);
+
+            int[,] arrayOfDequeueData = Dequeue(queue);
+            queue = new int[arrayOfDequeueData.GetLength(1)];
+            for (int i = 0; i < queue.GetLength(1); i++)
+            {
+                queue[i] = arrayOfDequeueData[0, i];
+            }
+            int head1 = arrayOfDequeueData[1, 0];
+            #endregion
+
+            //0.3. Используя массив, реализовать дек (двустороннюю очередь),
+            //т.е. разработать функции pop(), push(), peek(), backpop(), backpush(), backpeek().
+            #region Дек
+            int[] dequeue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+            int intInput2 = Convert.ToInt32(Console.ReadLine());
+            dequeue = Enqueue(dequeue, intInput2);
+
+            int intInput3 = Convert.ToInt32(Console.ReadLine());
+            dequeue = Backpush(dequeue, intInput3);
+
+            int headDeq = Peek1(dequeue);
+
+            int tail = Backpeek(dequeue);
+
+            int[,] arrayOfDequeData = Dequeue(dequeue);
+
+            int[,] arrayOfBackDequeData = Backpop(dequeue);
+
+            #endregion
+
+            //0.4. Написать функцию, которая заполняет стек (очередь, дек)
+            //случайным количеством случайных чисел.
+            #region 4 задание
+            int[] StackOrQueueOrDeque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            StackOrQueueOrDeque = PushRandom(StackOrQueueOrDeque);
+            #endregion
+
+            //7. Найти максимальный элемент очереди и вставить после него -1.
+            #region инд. задание
+            int[] queue7 = { 14, 27, 31, 45, 99, 52, 68, 73, 86, 90 };
+            queue7 = PasteMinusOne(queue7);
+            #endregion
         }
+        #region Методы для стека
+
+        #region Метод - Push
+        static int[] Push(int[] array, int intInput)
+        {
+            int len = array.Length;
+            int[] newArray = new int[len + 1];
+            for (int i = 0; i < len; i++)
+            {
+                newArray[i] = array[i];
+            }
+            newArray[len] = intInput;
+            return newArray;
+        }
+        #endregion
+
+        #region Метод - Peek
+        static int Peek(int[] array)
+        {
+            int len = array.Length;
+            return array[len - 1];
+        }
+        #endregion
+
+        #region Метод - Pop
+        static int[,] Pop(int[] array)
+        {
+            int len = array.Length;
+            int[,] result = new int[2, len - 1];
+
+            for (int i = 0; i < len - 1; i++)
+            {
+                result[0, i] = array[i];
+            }
+
+            result[1, 0] = array[len - 1];
+
+            return result;
+        }
+        #endregion
+
+        #endregion
+
+        #region Методы для очереди
+
+        #region Метод - Enqueue
+        static int[] Enqueue(int[] array, int input)
+        {
+            int len = array.Length;
+
+            int[] newArray = new int[len + 1];
+            for (int i = 0; i < len; i++)
+            {
+                newArray[i] = array[i];
+            }
+            newArray[len] = input;
+
+            return newArray;
+        }
+        #endregion
+
+        #region Метод - Peek (для очереди)
+        static int Peek1(int[] array)
+        {
+            int head = array[0];
+            return head;
+        }
+        #endregion
+
+        #region Метод - Dequeue
+        static int[,] Dequeue(int[] array)
+        {
+            int len = array.Length;
+
+            int[,] result = new int[2, len - 1];
+
+            for (int i = 1; i < len; i++)
+            {
+                result[0, i] = array[i];
+            }
+
+            result[1, 0] = array[0];
+
+            return result;
+        }
+        #endregion
+
+        #endregion
+
+        #region Методы для дека
+
+        #region Метод - Backpush
+        static int[] Backpush(int[] array, int input)
+        {
+            int[] newArray = Push(array, input);
+            return newArray;
+        }
+        #endregion
+
+        #region Метод - Backpeek
+        static int Backpeek(int[] array)
+        {
+            int tail = Peek(array);
+            return tail;
+        }
+        #endregion
+
+        #region Метод - Backpop
+        static int[,] Backpop(int[] array)
+        {
+            int[,] result = Pop(array);
+            return result;
+        }
+        #endregion
+
+        #endregion
+
+        #region PushRandom
+        static int[] PushRandom(int[] array)
+        {
+            var rnd = new Random();
+            int limith = rnd.Next(1, 21);
+            for (int i = 0; i < limith; i++)
+            {
+                int len = array.Length;
+                int[] copyArray = new int[len];
+
+                for (int j = 0; j < len; j++)
+                {
+                    copyArray[j] = array[j];
+                }
+
+                array = new int[len + 1];
+                for (int j = 0; j < len; j++)
+                {
+                    array[j] = copyArray[j];
+                }
+                array[len] = rnd.Next(1, 21);
+            }
+            return array;
+        }
+        #endregion
+
+        #region PasteMinusOne
+        static int[] PasteMinusOne(int[] array)
+        {
+            int len = array.Length;
+            int indMax = 0;
+
+            for (int i = 1; i < len; i++)
+            {
+                if (array[indMax] < array[i])
+                {
+                    indMax = i;
+                }
+            }
+
+            int[] fixArray = new int[len];
+            for (int i = 0; i < len; i++)
+            {
+                fixArray[i] = array[i];
+            }
+
+            array = new int[len + 1];
+            for (int i = 0; i <= indMax; i++)
+            {
+                array[i] = fixArray[i];
+            }
+
+            array[indMax + 1] = -1;
+            for (int i = indMax + 2; i <= len; i++)
+            {
+                array[i] = fixArray[(i - 1)];
+            }
+            return array;
+        }
+        #endregion
     }
 }
