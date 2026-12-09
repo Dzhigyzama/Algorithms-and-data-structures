@@ -35,7 +35,7 @@ namespace Algorithms_and_data_structures
 
             int[,] arrayOfDequeueData = Dequeue(queue);
             queue = new int[arrayOfDequeueData.GetLength(1)];
-            for (int i = 0; i < queue.GetLength(1); i++)
+            for (int i = 0; i < arrayOfDequeueData.GetLength(1); i++)
             {
                 queue[i] = arrayOfDequeueData[0, i];
             }
@@ -53,9 +53,9 @@ namespace Algorithms_and_data_structures
             int intInput3 = Convert.ToInt32(Console.ReadLine());
             dequeue = Backpush(dequeue, intInput3);
 
-            int headDeq = Peek1(dequeue);
+            int headDeq = Backpeek(dequeue);
 
-            int tail = Backpeek(dequeue);
+            int tail = Peek(dequeue);
 
             int[,] arrayOfDequeData = Dequeue(dequeue);
 
@@ -154,7 +154,7 @@ namespace Algorithms_and_data_structures
 
             for (int i = 1; i < len; i++)
             {
-                result[0, i] = array[i];
+                result[0, i - 1] = array[i];
             }
 
             result[1, 0] = array[0];
@@ -170,7 +170,16 @@ namespace Algorithms_and_data_structures
         #region Метод - Backpush
         static int[] Backpush(int[] array, int input)
         {
-            int[] newArray = Push(array, input);
+            int len = array.Length;
+            int[] newArray = new int[len + 1];
+
+            newArray[0] = input;
+
+            for (int i = 0; i < len; i++)
+            {
+                newArray[i + 1] = array[i];
+            }
+
             return newArray;
         }
         #endregion
@@ -178,15 +187,24 @@ namespace Algorithms_and_data_structures
         #region Метод - Backpeek
         static int Backpeek(int[] array)
         {
-            int tail = Peek(array);
-            return tail;
+            int head = array[0];
+            return head;
         }
         #endregion
 
         #region Метод - Backpop
         static int[,] Backpop(int[] array)
         {
-            int[,] result = Pop(array);
+            int len = array.Length;
+            int[,] result = new int[2, len - 1];
+
+            for (int i = 1; i < len; i++)
+            {
+                result[0, i - 1] = array[i];
+            }
+
+            result[1, 0] = array[0];
+
             return result;
         }
         #endregion
