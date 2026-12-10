@@ -8,72 +8,83 @@ namespace Algorithms_and_data_structures
         {
             //0.1. Используя массив, реализовать стек, т.е. разработать функции pop(), push(), peek().  
             #region Стек
-            int[] stack = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            int[] stack = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // стек
 
-            int intInput = Convert.ToInt32(Console.ReadLine());
-            stack = Push(stack, intInput);
+            int intInput = Convert.ToInt32(Console.ReadLine()); // ввод
+            stack = Push(stack, intInput); // метод - Push
 
-            int peek = Peek(stack);
+            int top = Peek(stack); // метод - Peek
 
-            int[,] arrayOfPopData = Pop(stack);
-            stack = new int[arrayOfPopData.GetLength(1)];
+            int[,] arrayOfPopData = Pop(stack); // массив, хранящий в себе изменнёный стек и его вешину, которую удалили из стека
+            stack = new int[arrayOfPopData.GetLength(1)]; // тот же стек, но другой длины
             for (int i = 0; i < arrayOfPopData.GetLength(1); i++)
             {
                 stack[i] = arrayOfPopData[0, i];
             }
-            int top = arrayOfPopData[1, 0];
+            top = arrayOfPopData[1, 0]; // возвращённая вершина предыдущей версии стека
             #endregion
 
             //0.2. Используя массив, реализовать очередь, т.е. разработать функции pop(), push(), peek().
             #region Очередь
-            int[] queue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            int[] queue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // очередь
 
-            int intInput1 = Convert.ToInt32(Console.ReadLine());
-            queue = Enqueue(queue, intInput1);
+            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
+            queue = Enqueue(queue, intInput); // метод - Enqueue
 
-            int head = Peek1(queue);
+            int head = Peek1(queue); // Метод - Peek
 
-            int[,] arrayOfDequeueData = Dequeue(queue);
-            queue = new int[arrayOfDequeueData.GetLength(1)];
+            int[,] arrayOfDequeueData = Dequeue(queue); // массив, хранящий в себе изменнёную очередь и её вершину, которую удалили из очереди
+            queue = new int[arrayOfDequeueData.GetLength(1)]; // та, же очередь но другой длины
             for (int i = 0; i < arrayOfDequeueData.GetLength(1); i++)
             {
                 queue[i] = arrayOfDequeueData[0, i];
             }
-            int head1 = arrayOfDequeueData[1, 0];
+            head = arrayOfDequeueData[1, 0]; // возвращённая вершина предыдущей версии очереди
             #endregion
 
             //0.3. Используя массив, реализовать дек (двустороннюю очередь),
             //т.е. разработать функции pop(), push(), peek(), backpop(), backpush(), backpeek().
             #region Дек
-            int[] dequeue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            int[] deque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // дек
 
-            int intInput2 = Convert.ToInt32(Console.ReadLine());
-            dequeue = Enqueue(dequeue, intInput2);
+            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
+            deque = Enqueue(deque, intInput); // Метод - Push
 
-            int intInput3 = Convert.ToInt32(Console.ReadLine());
-            dequeue = Backpush(dequeue, intInput3);
+            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
+            deque = Backpush(deque, intInput); // Метод - Backpush
 
-            int headDeq = Backpeek(dequeue);
+            head = Backpeek(deque); // голова дека
+            
+            int tail = Peek(deque); // хвост дека
 
-            int tail = Peek(dequeue);
+            int[,] arrayOfDequeData = Dequeue(deque); // массив, хранящий в себе изменнёный дек и его голову, которую удалили
+            deque = new int[arrayOfDequeData.GetLength(1)]; // тот же дек, но другой длины
+            for (int i = 0; i < arrayOfDequeData.GetLength(1); i++)
+            {
+                deque[i] = arrayOfDequeData[0, i];
+            }
+            head = arrayOfDequeData[1, 0]; // голова дека
 
-            int[,] arrayOfDequeData = Dequeue(dequeue);
-
-            int[,] arrayOfBackDequeData = Backpop(dequeue);
-
+            int[,] arrayOfBackDequeData = Backpop(deque); // массив, хранящий в себе изменнёный дек и его хвост, который удалили
+            deque = new int[arrayOfBackDequeData.GetLength(1)]; // тот же дек, но другой длины
+            for (int i = 0; i < arrayOfBackDequeData.GetLength(1); i++)
+            {
+                deque[i] = arrayOfBackDequeData[0, i];
+            }
+            tail = arrayOfBackDequeData [1, 0]; // хвост дека
             #endregion
 
             //0.4. Написать функцию, которая заполняет стек (очередь, дек)
             //случайным количеством случайных чисел.
             #region 4 задание
-            int[] StackOrQueueOrDeque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-            StackOrQueueOrDeque = PushRandom(StackOrQueueOrDeque);
+            int[] StackOrQueueOrDeque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // коллекция
+            StackOrQueueOrDeque = PushRandom(StackOrQueueOrDeque); // функция, добавляющая случайные числа случайное число раз
             #endregion
 
             //7. Найти максимальный элемент очереди и вставить после него -1.
             #region инд. задание
-            int[] queue7 = { 14, 27, 31, 45, 99, 52, 68, 73, 86, 90 };
-            queue7 = PasteMinusOne(queue7);
+            int[] queue7 = { 14, 27, 31, 45, 99, 52, 68, 73, 86, 90 }; // очередь
+            queue7 = PasteMinusOne(queue7); // функция, вставляющая в очередь -1 после максимального элемента
             #endregion
         }
         #region Методы для стека
@@ -264,6 +275,7 @@ namespace Algorithms_and_data_structures
             }
 
             array[indMax + 1] = -1;
+
             for (int i = indMax + 2; i <= len; i++)
             {
                 array[i] = fixArray[(i - 1)];
