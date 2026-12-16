@@ -6,282 +6,195 @@ namespace Algorithms_and_data_structures
     {
         static void Main(string[] args)
         {
-            //0.1. Используя массив, реализовать стек, т.е. разработать функции pop(), push(), peek().  
-            #region Стек
-            int[] stack = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // стек
+            // 1. Число Фибоначчи
+            Console.Write("Введите номер числа Фибоначчи: ");
+            int n = Convert.ToInt32(Console.ReadLine());
 
-            int intInput = Convert.ToInt32(Console.ReadLine()); // ввод
-            stack = Push(stack, intInput); // метод - Push
+            Console.WriteLine("Число Фибоначчи: " + Fibonacci(n));
 
-            int top = Peek(stack); // метод - Peek
 
-            int[,] arrayOfPopData = Pop(stack); // массив, хранящий в себе изменнёный стек и его вешину, которую удалили из стека
-            stack = new int[arrayOfPopData.GetLength(1)]; // тот же стек, но другой длины
-            for (int i = 0; i < arrayOfPopData.GetLength(1); i++)
+            // 2. Сумма элементов массива
+            int[] array = { 1, 2, 3, 4, 5 };
+
+            Console.WriteLine("Сумма элементов массива: " + ArraySum(array, 0));
+
+
+            // 3. Сумма цифр числа
+            Console.Write("Введите натуральное число: ");
+            int number = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Сумма цифр: " + SumDigits(number));
+
+
+            // 4. Число в обратном порядке
+            Console.WriteLine("Число наоборот: " + ReverseNumber(number));
+
+
+            // 5. Вычисление определителя
+            double[,] matrix =
             {
-                stack[i] = arrayOfPopData[0, i];
-            }
-            top = arrayOfPopData[1, 0]; // возвращённая вершина предыдущей версии стека
-            #endregion
+                { 1, 2, 3 },
+                { 4, 5, 6 },
+                { 7, 8, 9 }
+            };
 
-            //0.2. Используя массив, реализовать очередь, т.е. разработать функции pop(), push(), peek().
-            #region Очередь
-            int[] queue = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // очередь
+            Console.WriteLine("Определитель: " + DeterminantCalculation(matrix));
 
-            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
-            queue = Enqueue(queue, intInput); // метод - Enqueue
 
-            int head = Peek1(queue); // Метод - Peek
+            // 6. Перевод в систему счисления
+            Console.Write("Введите десятичное число: ");
+            int decimalNumber = Convert.ToInt32(Console.ReadLine());
 
-            int[,] arrayOfDequeueData = Dequeue(queue); // массив, хранящий в себе изменнёную очередь и её вершину, которую удалили из очереди
-            queue = new int[arrayOfDequeueData.GetLength(1)]; // та, же очередь но другой длины
-            for (int i = 0; i < arrayOfDequeueData.GetLength(1); i++)
+            Console.Write("Введите основание системы счисления: ");
+            int numberSystem = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Результат: " + ConvertToBase(decimalNumber, numberSystem));
+
+
+            // 7. Переворот массива
+            ReverseArray(array, 0, array.Length - 1);
+
+            Console.WriteLine("Перевёрнутый массив:");
+
+            for (int i = 0; i < array.Length; i++)
             {
-                queue[i] = arrayOfDequeueData[0, i];
+                Console.Write(array[i] + " ");
             }
-            head = arrayOfDequeueData[1, 0]; // возвращённая вершина предыдущей версии очереди
-            #endregion
-
-            //0.3. Используя массив, реализовать дек (двустороннюю очередь),
-            //т.е. разработать функции pop(), push(), peek(), backpop(), backpush(), backpeek().
-            #region Дек
-            int[] deque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // дек
-
-            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
-            deque = Enqueue(deque, intInput); // Метод - Push
-
-            intInput = Convert.ToInt32(Console.ReadLine()); // ввод
-            deque = Backpush(deque, intInput); // Метод - Backpush
-
-            head = Backpeek(deque); // голова дека
-            
-            int tail = Peek(deque); // хвост дека
-
-            int[,] arrayOfDequeData = Dequeue(deque); // массив, хранящий в себе изменнёный дек и его голову, которую удалили
-            deque = new int[arrayOfDequeData.GetLength(1)]; // тот же дек, но другой длины
-            for (int i = 0; i < arrayOfDequeData.GetLength(1); i++)
-            {
-                deque[i] = arrayOfDequeData[0, i];
-            }
-            head = arrayOfDequeData[1, 0]; // голова дека
-
-            int[,] arrayOfBackDequeData = Backpop(deque); // массив, хранящий в себе изменнёный дек и его хвост, который удалили
-            deque = new int[arrayOfBackDequeData.GetLength(1)]; // тот же дек, но другой длины
-            for (int i = 0; i < arrayOfBackDequeData.GetLength(1); i++)
-            {
-                deque[i] = arrayOfBackDequeData[0, i];
-            }
-            tail = arrayOfBackDequeData [1, 0]; // хвост дека
-            #endregion
-
-            //0.4. Написать функцию, которая заполняет стек (очередь, дек)
-            //случайным количеством случайных чисел.
-            #region 4 задание
-            int[] StackOrQueueOrDeque = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }; // коллекция
-            StackOrQueueOrDeque = PushRandom(StackOrQueueOrDeque); // функция, добавляющая случайные числа случайное число раз
-            #endregion
-
-            //7. Найти максимальный элемент очереди и вставить после него -1.
-            #region инд. задание
-            int[] queue7 = { 14, 27, 31, 45, 99, 52, 68, 73, 86, 90 }; // очередь
-            queue7 = PasteMinusOne(queue7); // функция, вставляющая в очередь -1 после максимального элемента
-            #endregion
         }
-        #region Методы для стека
 
-        #region Метод - Push
-        static int[] Push(int[] array, int intInput)
+
+        // 1. Вычисление n-го числа Фибоначчи
+        static long Fibonacci(int n)
         {
-            int len = array.Length;
-            int[] newArray = new int[len + 1];
-            for (int i = 0; i < len; i++)
+            if (n == 0)
             {
-                newArray[i] = array[i];
-            }
-            newArray[len] = intInput;
-            return newArray;
-        }
-        #endregion
-
-        #region Метод - Peek
-        static int Peek(int[] array)
-        {
-            int len = array.Length;
-            return array[len - 1];
-        }
-        #endregion
-
-        #region Метод - Pop
-        static int[,] Pop(int[] array)
-        {
-            int len = array.Length;
-            int[,] result = new int[2, len - 1];
-
-            for (int i = 0; i < len - 1; i++)
-            {
-                result[0, i] = array[i];
+                return 0;
             }
 
-            result[1, 0] = array[len - 1];
-
-            return result;
-        }
-        #endregion
-
-        #endregion
-
-        #region Методы для очереди
-
-        #region Метод - Enqueue
-        static int[] Enqueue(int[] array, int input)
-        {
-            int len = array.Length;
-
-            int[] newArray = new int[len + 1];
-            for (int i = 0; i < len; i++)
+            if (n == 1)
             {
-                newArray[i] = array[i];
-            }
-            newArray[len] = input;
-
-            return newArray;
-        }
-        #endregion
-
-        #region Метод - Peek (для очереди)
-        static int Peek1(int[] array)
-        {
-            int head = array[0];
-            return head;
-        }
-        #endregion
-
-        #region Метод - Dequeue
-        static int[,] Dequeue(int[] array)
-        {
-            int len = array.Length;
-
-            int[,] result = new int[2, len - 1];
-
-            for (int i = 1; i < len; i++)
-            {
-                result[0, i - 1] = array[i];
+                return 1;
             }
 
-            result[1, 0] = array[0];
-
-            return result;
+            return Fibonacci(n - 1) + Fibonacci(n - 2);
         }
-        #endregion
 
-        #endregion
 
-        #region Методы для дека
-
-        #region Метод - Backpush
-        static int[] Backpush(int[] array, int input)
+        // 2. Сумма элементов массива
+        static int ArraySum(int[] array, int index)
         {
-            int len = array.Length;
-            int[] newArray = new int[len + 1];
-
-            newArray[0] = input;
-
-            for (int i = 0; i < len; i++)
+            if (index == array.Length)
             {
-                newArray[i + 1] = array[i];
+                return 0;
             }
 
-            return newArray;
+            return array[index] + ArraySum(array, index + 1);
         }
-        #endregion
 
-        #region Метод - Backpeek
-        static int Backpeek(int[] array)
+
+        // 3. Сумма цифр числа
+        static int SumDigits(int number)
         {
-            int head = array[0];
-            return head;
-        }
-        #endregion
-
-        #region Метод - Backpop
-        static int[,] Backpop(int[] array)
-        {
-            int len = array.Length;
-            int[,] result = new int[2, len - 1];
-
-            for (int i = 1; i < len; i++)
+            if (number == 0)
             {
-                result[0, i - 1] = array[i];
+                return 0;
             }
 
-            result[1, 0] = array[0];
-
-            return result;
+            return number % 10 + SumDigits(number / 10);
         }
-        #endregion
 
-        #endregion
 
-        #region PushRandom
-        static int[] PushRandom(int[] array)
+        // 4. Запись числа в обратном порядке
+        static string ReverseNumber(int number)
         {
-            var rnd = new Random();
-            int limith = rnd.Next(1, 21);
-            for (int i = 0; i < limith; i++)
+            if (number < 10)
             {
-                int len = array.Length;
-                int[] copyArray = new int[len];
+                return number.ToString();
+            }
 
-                for (int j = 0; j < len; j++)
+            return (number % 10).ToString() + ReverseNumber(number / 10);
+        }
+
+
+        // 5. Вычисление определителя матрицы
+        static double DeterminantCalculation(double[,] matrix)
+        {
+            int size = matrix.GetLength(0);
+
+            if (size == 1)
+            {
+                return matrix[0, 0];
+            }
+
+            if (size == 2)
+            {
+                return matrix[0, 0] * matrix[1, 1]
+                     - matrix[0, 1] * matrix[1, 0];
+            }
+
+            double determinant = 0;
+
+            for (int j = 0; j < size; j++)
+            {
+                double[,] minor = new double[size - 1, size - 1];
+
+                for (int i = 1; i < size; i++)
                 {
-                    copyArray[j] = array[j];
+                    int column = 0;
+
+                    for (int k = 0; k < size; k++)
+                    {
+                        if (k != j)
+                        {
+                            minor[i - 1, column] = matrix[i, k];
+                            column++;
+                        }
+                    }
                 }
 
-                array = new int[len + 1];
-                for (int j = 0; j < len; j++)
-                {
-                    array[j] = copyArray[j];
-                }
-                array[len] = rnd.Next(1, 21);
+                determinant += Math.Pow(-1, j)
+                              * matrix[0, j]
+                              * DeterminantCalculation(minor);
             }
-            return array;
-        }
-        #endregion
 
-        #region PasteMinusOne
-        static int[] PasteMinusOne(int[] array)
+            return determinant;
+        }
+
+
+        // 6. Перевод десятичного числа в другую систему счисления
+        static string ConvertToBase(int number, int numberSystem)
         {
-            int len = array.Length;
-            int indMax = 0;
+            string digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-            for (int i = 1; i < len; i++)
+            if (number < 0 || numberSystem < 2 || numberSystem > 36)
             {
-                if (array[indMax] < array[i])
-                {
-                    indMax = i;
-                }
+                return "Ошибка ввода";
             }
 
-            int[] fixArray = new int[len];
-            for (int i = 0; i < len; i++)
+            if (number < numberSystem)
             {
-                fixArray[i] = array[i];
+                return digits[number].ToString();
             }
 
-            array = new int[len + 1];
-            for (int i = 0; i <= indMax; i++)
-            {
-                array[i] = fixArray[i];
-            }
-
-            array[indMax + 1] = -1;
-
-            for (int i = indMax + 2; i <= len; i++)
-            {
-                array[i] = fixArray[(i - 1)];
-            }
-            return array;
+            return ConvertToBase(number / numberSystem, numberSystem)
+                   + digits[number % numberSystem];
         }
-        #endregion
+
+
+        // 7. Переворот массива
+        static void ReverseArray(int[] array, int left, int right)
+        {
+            if (left >= right)
+            {
+                return;
+            }
+
+            int temporary = array[left];
+
+            array[left] = array[right];
+            array[right] = temporary;
+
+            ReverseArray(array, left + 1, right - 1);
+        }
     }
 }
