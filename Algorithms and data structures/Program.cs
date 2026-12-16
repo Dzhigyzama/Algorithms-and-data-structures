@@ -43,12 +43,11 @@ namespace Algorithms_and_data_structures
 
             // 6. Перевод в систему счисления
             Console.Write("Введите десятичное число: ");
-            int decimalNumber = Convert.ToInt32(Console.ReadLine());
+            number = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write("Введите основание системы счисления: ");
-            int numberSystem = Convert.ToInt32(Console.ReadLine());
-
-            Console.WriteLine("Результат: " + ConvertToBase(decimalNumber, numberSystem));
+            Console.WriteLine("Двоичная система: " + ConvertToBase(number, 2));
+            Console.WriteLine("Восьмеричная система: " + ConvertToBase(number, 8));
+            Console.WriteLine("Шестнадцатеричная система: " + ConvertToBase(number, 16));
 
 
             // 7. Переворот массива
@@ -164,12 +163,7 @@ namespace Algorithms_and_data_structures
         // 6. Перевод десятичного числа в другую систему счисления
         static string ConvertToBase(int number, int numberSystem)
         {
-            string digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-            if (number < 0 || numberSystem < 2 || numberSystem > 36)
-            {
-                return "Ошибка ввода";
-            }
+            string digits = "0123456789ABCDEF";
 
             if (number < numberSystem)
             {
